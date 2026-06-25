@@ -1,10 +1,12 @@
+import os
 from sqlalchemy import create_engine, Column, String, DateTime, Boolean, Integer, Text, ForeignKey
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, relationship
 from datetime import datetime
 import uuid
 
-DATABASE_URL = "sqlite:///./route53.db"
+DB_PATH = os.environ.get("DATABASE_URL", "sqlite:///./route53.db")
+DATABASE_URL = DB_PATH if DB_PATH.startswith("sqlite") else f"sqlite:///{DB_PATH}"
 
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
